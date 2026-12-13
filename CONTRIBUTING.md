@@ -1,4 +1,8 @@
-# Contributing to Vorssaint
+# Contributing
+
+> MyNotch follows Vorssaint's contributing guide, kept below. Changes useful to
+> every Vorssaint user belong [upstream](https://github.com/vorssaint/vorssaint-utils);
+> this fork takes only what concerns [its own additions](docs/MYNOTCH.md).
 
 Vorssaint aims to stay small, native and readable. Contributions are accepted
 under GPL-3.0-or-later unless stated otherwise.
@@ -100,19 +104,7 @@ For agent-assisted work, see [contributing with an agent](docs/AI-CONTRIBUTIONS.
 Bug reports and feature requests use the [issue forms](https://github.com/vorssaint/vorssaint-utils/issues/new/choose).
 Report vulnerabilities through [private security reporting](SECURITY.md).
 
-## Releases (maintainers)
+## Releases
 
-Integrating into `main`, pushing a branch and opening a PR do not publish a release.
-Publication requires an explicit release decision, including beta or stable.
-
-Before sending a version tag, validate the final commit on `main`, confirm its
-verified signature, and match `Resources/Info.plist` and the release notes to the
-chosen version. Use a signed tag such as `vX.Y.Z-beta.N` or `vX.Y.Z`.
-Sending the tag starts [the release workflow](.github/workflows/release.yml).
-
-The protected `release-signing` environment holds the signing and notarization
-credentials. The workflow builds, signs and notarizes the app and DMG, then
-publishes an immutable release. Confirm publication succeeded; a pushed tag alone
-is not a published version. Beta releases remain prereleases and do not replace
-the latest stable release or its Homebrew cask. Do not move published tags or
-replace published artifacts.
+MyNotch publishes source only. Official builds come from
+[Vorssaint](https://github.com/vorssaint/vorssaint-utils/releases).
