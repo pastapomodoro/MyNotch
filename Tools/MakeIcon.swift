@@ -3,7 +3,8 @@
 
 // Generates all icon assets:
 // - the app iconset and .icns from the exported Default rendition of the
-//   adaptive source (Resources/Brand/AppIcon-Default.png)
+//   adaptive source (Resources/Brand/AppIcon-Default.png), or from the master
+//   given as the second argument, relative to the project
 // - the menu bar template glyph and BrandMark from the wordmark master
 //   (Resources/Brand/logo.png)
 // AppIcon-Default.png is a hand-exported twin of Resources/Brand/AppIcon.icon;
@@ -35,7 +36,8 @@ else {
     exit(1)
 }
 
-let appIconPath = projectDir.appendingPathComponent("Resources/Brand/AppIcon-Default.png").path
+let appIconMasterPath = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "Resources/Brand/AppIcon-Default.png"
+let appIconPath = projectDir.appendingPathComponent(appIconMasterPath).path
 guard let appIconMaster = NSImage(contentsOfFile: appIconPath) else {
     print("could not load \(appIconPath)")
     exit(1)

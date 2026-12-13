@@ -9,6 +9,7 @@ MyNotch is [Vorssaint](https://github.com/vorssaint/vorssaint-utils) plus the ch
 | LED page in the notch | No | Yes, `⌥⌘L` |
 | Screenshots page in the notch | No | Yes, `⌥⌘H` |
 | Use of Bluetooth | Accessory batteries, Bluetooth on sleep | The same, plus the LED strip |
+| Local build (`./build.sh --dev`) | Vorssaint (Developer) | MyNotch, with its own icon and bundle identifier |
 | Distribution | Signed and notarized releases | Source only |
 | CI | Pushes to `main` and pull requests | Every push to every branch |
 | Release and issue automation | Yes | Removed, it belongs to upstream |
@@ -32,6 +33,12 @@ Lists the 60 newest images and recordings from the folder set in macOS, or the D
 
 It differs from the upstream **Captures** page, which keeps what Vorssaint's own capture tools produced. Nothing is copied or uploaded: thumbnails are made by macOS and kept in memory.
 
+## Identity
+
+`./build.sh --dev` produces **MyNotch**, bundle identifier `io.github.pastapomodoro.mynotch.dev`. The `.dev` ending is what tells the app it is a local build, which never checks for updates. Its icon is `Resources/Brand/MyNotch.png`, a recolor of the original.
+
+A plain `./build.sh` still produces upstream's Vorssaint, with its name and update source. CI uses it to check that the shared code builds as it does upstream. Do not install or hand out that build: use `--dev`.
+
 ## Where the code is
 
 | File | Role |
@@ -51,7 +58,8 @@ The pages join the app through `NotchModule` in `NotchSupport.swift`. The other 
 
 - The text on the two pages is in English and Italian; other languages see English.
 - Automated tests cover commands, dial arithmetic and folder listing. Bluetooth and the interface need a check by hand.
-- The app keeps Vorssaint's name, icon, bundle identifier and update source. That is fine for a local build, but [TRADEMARKS.md](../TRADEMARKS.md) requires all of them to change before anyone distributes a build.
+- Many texts inside the app still say Vorssaint, and feedback and temporary share links still go to Vorssaint's services.
+- The icon is recolored, not redesigned, and the mark inside the app is the original. [TRADEMARKS.md](../TRADEMARKS.md) asks forks for a different icon, so both need replacing, along with the texts and services above, before anyone distributes a build.
 
 ## Following upstream
 

@@ -25,7 +25,7 @@ A new push to a branch cancels the run still going for the previous one. On `mai
 
 ```sh
 ./build.sh --dev
-./build/VorssaintDeveloper --selftest
+./build/MyNotch --selftest
 ./build.sh --test
 ```
 

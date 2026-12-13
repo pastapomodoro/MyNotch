@@ -18,7 +18,7 @@ sign the app bundle.
 git clone https://github.com/vorssaint/vorssaint-utils.git
 cd vorssaint-utils
 ./build.sh --dev
-./build/VorssaintDeveloper --selftest
+./build/MyNotch --selftest
 ./build.sh --test
 ```
 

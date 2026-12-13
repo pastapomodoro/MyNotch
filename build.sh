@@ -26,7 +26,7 @@ trap cleanup EXIT
 # into the build sweeps like any other ending.
 trap 'exit 1' INT TERM HUP
 
-# Flags: --dev builds the local-only "Vorssaint (Developer)" variant (its own
+# Flags: --dev builds MyNotch, the local-only variant (its own name, icon and
 # bundle id, so it coexists with the official app); --install puts it in /Applications.
 DEV=0
 INSTALL=0
@@ -43,9 +43,10 @@ for arg in "$@"; do
 done
 
 if (( DEV )); then
-    APP_NAME="Vorssaint (Developer)"
-    EXECUTABLE="VorssaintDeveloper"
-    APP_BUNDLE_ID="com.vorssaint.utils.dev"
+    APP_NAME="MyNotch"
+    EXECUTABLE="MyNotch"
+    APP_BUNDLE_ID="io.github.pastapomodoro.mynotch.dev"
+    ICON_MASTER="Resources/Brand/MyNotch.png"
     BUILD_VARIANT_FLAGS=(-D VORSSAINT_DEVELOPMENT)
     APP_OPTIMIZATION_FLAGS=(-Onone)
     BUILD_CONFIGURATION="debug"
@@ -53,6 +54,7 @@ else
     APP_NAME="Vorssaint"
     EXECUTABLE="Vorssaint"
     APP_BUNDLE_ID="com.vorssaint.utils"
+    ICON_MASTER="Resources/Brand/AppIcon-Default.png"
     BUILD_VARIANT_FLAGS=()
     APP_OPTIMIZATION_FLAGS=(-O)
     BUILD_CONFIGURATION="release"
@@ -723,12 +725,16 @@ swiftc -O -target "$TARGET" -sdk "$SDK" "${SDK_COMPAT_FLAGS[@]}" -emit-library \
 echo "▸ Generating app icon…"
 # Use the same pinned SDK as the app build: the default MacOSX.sdk may be 27,
 # whose Command Line Tools copy is missing Foundation headers MakeIcon needs.
-swift -sdk "$SDK" Tools/MakeIcon.swift build/AppIcon.iconset
+swift -sdk "$SDK" Tools/MakeIcon.swift build/AppIcon.iconset "$ICON_MASTER"
 xattr -c -r build/AppIcon.iconset build/AppIcon.icns build/MenuBarIcon.png build/MenuBarIcon@2x.png build/BrandMark.png 2>/dev/null || true
 ACTOOL_BIN="$(xcrun --find actool 2>/dev/null || true)"
 ICON_TMP="$(mktemp -d)"
 ADAPTIVE_SKIP=""
-if [[ -z "$ACTOOL_BIN" ]]; then
+if (( DEV )); then
+    # The adaptive catalog holds the official icon and would win over MyNotch's.
+    rm -f build/Assets.car
+    ADAPTIVE_SKIP="MyNotch has a single rendition"
+elif [[ -z "$ACTOOL_BIN" ]]; then
     ADAPTIVE_SKIP="actool not found (adaptive icons need Xcode 26+)"
 else
     echo "▸ Compiling adaptive icon catalog…"
@@ -782,11 +788,16 @@ for lproj in Resources/*.lproj(N); do
     cp -R "$lproj" "$STAGE/Contents/Resources/"
 done
 if (( DEV )); then
+    # macOS shows these texts in its own permission prompts, under the app's name.
+    sed -i '' '/UsageDescription/s/Vorssaint/MyNotch/g' "$STAGE"/Contents/Resources/*.lproj/InfoPlist.strings
+    sed -i '' '/DisplayName/s/Vorssaint/MyNotch/' "$FINDER_EXTENSION"/Contents/Resources/*.lproj/InfoPlist.strings
+    sed -i '' '/CFBundle\(Display\)*Name/s/Vorssaint/MyNotch/' "$FINDER_EXTENSION/Contents/Info.plist"
+    sed -i '' '/UsageDescription/{n;s/Vorssaint/MyNotch/g;}' "$STAGE/Contents/Info.plist"
     # A distinct identity so the Developer build installs and runs next to the
     # official app, with its own permissions, preferences and login item.
     /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $APP_BUNDLE_ID" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleURLTypes:0:CFBundleURLName $APP_BUNDLE_ID.finder-new-file" "$STAGE/Contents/Info.plist"
-    /usr/libexec/PlistBuddy -c "Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 vorssaint-dev-new-file" "$STAGE/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 mynotch-new-file" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleName $APP_NAME" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $APP_NAME" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable $EXECUTABLE" "$STAGE/Contents/Info.plist"

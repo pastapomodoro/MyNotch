@@ -24,10 +24,10 @@ You need an Apple Silicon Mac, macOS 14 or newer, and the Xcode Command Line Too
 git clone https://github.com/pastapomodoro/MyNotch.git
 cd MyNotch
 ./build.sh --dev            # build
-./build.sh --dev --install  # build, install in /Applications and launch
+./build.sh --dev --install  # build and install in /Applications
 ```
 
-The app has its own preferences and permissions, so it can sit beside the official one. It still appears as **Vorssaint (Developer)**, the name upstream gives local builds. MyNotch publishes source only, with no downloads or releases.
+The app installs as **MyNotch**, with its own identifier, preferences and permissions, so it can sit beside the official one. It never updates itself. MyNotch publishes source only, with no downloads or releases.
 
 ## Tests
 
