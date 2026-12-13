@@ -84,6 +84,7 @@ struct NotchEditorStrings {
         case .music: return musicSummary
         case .clipboard: return clipboardSummary
         case .captures: return capturesSummary
+        case .screenshots: return NotchScreenshotStrings.summary
         case .files: return filesSummary
         case .system: return systemSummary
         case .tools: return toolsSummary

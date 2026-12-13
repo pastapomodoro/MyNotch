@@ -575,6 +575,7 @@ struct NotchView: View {
                     RecentCapturesView(onClose: nil, notchSize: pageSize)
                         .notchBand(trailing: { NotchClearCapturesButton() })
                 }
+            case .screenshots: NotchScreenshotsView(size: pageSize)
             case .files: NotchFilesView(service: service)
             case .system:
                 NotchSystemView(size: pageSize) { service.showMetric($0) }
@@ -813,6 +814,7 @@ extension NotchModule: PanelOrderItem {
         case .music: return FeatureStrings.radialMenu(language).mediaNowPlaying
         case .clipboard: return FeatureStrings.clipboard(language).title
         case .captures: return FeatureStrings.recentCaptures(language).title
+        case .screenshots: return NotchScreenshotStrings.title
         case .files: return FeatureStrings.notch(language).files
         case .system: return FeatureStrings.notch(language).system
         case .tools: return FeatureStrings.notch(language).tools
