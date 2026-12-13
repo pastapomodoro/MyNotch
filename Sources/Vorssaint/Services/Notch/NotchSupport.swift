@@ -7,7 +7,7 @@ import Foundation
 import CoreGraphics
 
 enum NotchModule: String, CaseIterable, Identifiable {
-    case controls, mixer, music, clipboard, captures, screenshots, files, system, tools, calendar, notifications, timer, camera, downloads, scratchpad, agents, watch
+    case controls, mixer, music, clipboard, captures, screenshots, files, system, tools, calendar, notifications, timer, camera, downloads, scratchpad, agents, watch, led
     var id: String { rawValue }
 
     var symbol: String {
@@ -32,6 +32,7 @@ enum NotchModule: String, CaseIterable, Identifiable {
         case .scratchpad: return "note.text"
         case .agents: return "sparkles"
         case .watch: return "eye"
+        case .led: return "lightbulb.fill"
         }
     }
 
@@ -55,12 +56,13 @@ enum NotchModule: String, CaseIterable, Identifiable {
         case .scratchpad: return "p"
         case .agents: return "g"
         case .watch: return "o"
+        case .led: return "l"
         }
     }
 
     func isAvailable(in defaults: UserDefaults = .standard) -> Bool {
         switch self {
-        case .controls, .music, .screenshots: return true
+        case .controls, .music, .screenshots, .led: return true
         case .timer: return AppFeature.notchTimer.isAvailable(in: defaults)
         case .camera: return AppFeature.cameraPreview.isAvailable(in: defaults)
         case .downloads: return AppFeature.notchDownloads.isAvailable(in: defaults)
@@ -570,6 +572,8 @@ enum NotchLayout {
         switch module {
         case .music: return musicContentWidth
         case .timer: return timerContentWidth
+        // The dial and its brightness meter fit the player's width.
+        case .led: return musicContentWidth
         case .controls:
             let shortcuts = controls.filter { !$0.isLevel && $0 != .music }.count
             guard shortcuts <= railCapacity(width: width, itemWidth: shortcutWidth, spacing: shortcutSpacing) else { return nil }
@@ -2838,6 +2842,8 @@ struct NotchGeometry: Equatable {
             case .agents:
                 // Only the cards a person chose; a short set leaves a short island.
                 contentHeight = min(budget, agentsHeight.map { $0 > 0 ? $0 : NotchLayout.emptyHeight } ?? budget)
+            case .led:
+                contentHeight = min(budget, musicPlayerHeight)
             // Lists and previews fill the chosen content budget.
             case .mixer, .calendar, .clipboard, .captures, .screenshots, .files, .notifications, .downloads, .camera, .scratchpad, .watch:
                 contentHeight = budget

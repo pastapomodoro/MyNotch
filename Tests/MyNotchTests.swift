@@ -6,9 +6,32 @@ import Foundation
 /// The pages MyNotch adds to the island.
 enum MyNotchTests {
     static func run(_ suite: TestSuite) {
+        ledCommands(suite)
         screenshotFolder(suite)
         screenshotItems(suite)
         modules(suite)
+    }
+
+    private static func ledCommands(_ suite: TestSuite) {
+        suite.expect(LEDStripSupport.colorCommand(red: 1, green: 0.5, blue: 0, level: 1)
+                     == [0x7e, 0x00, 0x05, 0x03, 0xff, 0x80, 0x00, 0x00, 0xef], "a color is framed for the controller")
+        suite.expect(LEDStripSupport.colorCommand(red: 1, green: 0, blue: 1, level: 0.5)[4...6] == [0x80, 0x00, 0x80],
+                     "brightness scales every component")
+        suite.expect(LEDStripSupport.colorCommand(red: 1, green: 1, blue: 1, level: 0)[4...6] == [0, 0, 0], "off is black")
+        suite.expect(LEDStripSupport.colorCommand(red: 1.2, green: -0.1, blue: 0, level: 1)[4...6] == [0xff, 0, 0],
+                     "components outside the gamut are clamped")
+
+        for name in ["ELK-BLEDOM", "elk-bulb", "MELK-OA10", "My BLEDOM strip"] {
+            suite.expect(LEDStripSupport.isStrip(named: name), "\(name) is a supported strip")
+        }
+        for name in ["", "AirPods Pro", "Desk LED"] {
+            suite.expect(!LEDStripSupport.isStrip(named: name), "\"\(name)\" is left alone")
+        }
+
+        suite.expect(LEDStripSupport.hueCell(dx: 1, dy: 0) == 0 && LEDStripSupport.hueCell(dx: 0, dy: 1) == 9
+                     && LEDStripSupport.hueCell(dx: -1, dy: 0) == 18 && LEDStripSupport.hueCell(dx: 0, dy: -1) == 27,
+                     "the dial reads a quarter turn every nine cells")
+        suite.expect(LEDStripSupport.hueCell(dx: 1, dy: -0.01) == 0, "the last half cell wraps to the first")
     }
 
     private static func screenshotFolder(_ suite: TestSuite) {
@@ -45,5 +68,7 @@ enum MyNotchTests {
     private static func modules(_ suite: TestSuite) {
         let keys = NotchModule.allCases.map(\.shortcutKey)
         suite.expect(Set(keys).count == keys.count, "every page keeps a shortcut key of its own")
+        suite.expect(NotchModule.watch.symbol == "eye" && NotchModule.led.symbol == "lightbulb.fill",
+                     "LED is a page beside Watch, not in its place")
     }
 }

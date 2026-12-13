@@ -5,7 +5,7 @@
 "NSAudioCaptureUsageDescription" = "Vorssaint používá zvuk každé aplikace k nastavení její hlasitosti v mixéru, k rozpohybování hudebních sloupců Dynamic Island a k přidání zvuku Macu do nahrávek obrazovky, které spustíte. Nic neopustí váš Mac.";
 
 /* macOS Bluetooth permission prompt. */
-"NSBluetoothAlwaysUsageDescription" = "Vorssaint používá Bluetooth jen ke čtení stavu baterie připojeného příslušenství. Nic neopustí váš Mac.";
+"NSBluetoothAlwaysUsageDescription" = "Vorssaint používá Bluetooth ke čtení stavu baterie připojeného příslušenství a po otevření stránky LED k ovládání vašeho LED pásku. Nic neopustí váš Mac.";
 
 /* macOS Microphone permission prompt. */
 "NSMicrophoneUsageDescription" = "Vorssaint nahrává váš mikrofon jen tehdy, když ho zapnete pro nahrávání obrazovky. Zvuk zůstává na vašem Macu, pokud se nerozhodnete vytvořit dočasný odkaz.";

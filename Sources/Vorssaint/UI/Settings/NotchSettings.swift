@@ -565,7 +565,7 @@ struct NotchSettings: View {
         case .watch:
             NotchWatchSettingsControls()
                 .toggleStyle(TrailingSwitchToggleStyle())
-        case .mixer, .system, .tools, .screenshots:
+        case .mixer, .system, .tools, .screenshots, .led:
             EmptyView()
         }
     }
@@ -899,7 +899,7 @@ struct NotchSettings: View {
     /// The one feature a page needs; Captures and System accept any of several.
     private func moduleFeature(_ module: NotchModule) -> AppFeature? {
         switch module {
-        case .controls, .music, .captures, .screenshots, .system: return nil
+        case .controls, .music, .captures, .screenshots, .led, .system: return nil
         case .mixer: return .mixer
         case .clipboard: return .clipboardHistory
         case .files: return .shelf

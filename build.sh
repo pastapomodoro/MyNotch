@@ -291,7 +291,9 @@ if (( TEST )); then
         Sources/Vorssaint/Core/NotchTourStrings.swift
         Sources/Vorssaint/Core/NotchEditorStrings.swift
         Sources/Vorssaint/Core/NotchScreenshotStrings.swift
+        Sources/Vorssaint/Core/NotchLEDStrings.swift
         Sources/Vorssaint/Services/Notch/NotchScreenshotSupport.swift
+        Sources/Vorssaint/Services/Notch/LEDStripSupport.swift
         Sources/Vorssaint/UI/Settings/NotchSettingsTabRow.swift
         Sources/Vorssaint/Core/NotchActivityStrings.swift
         Sources/Vorssaint/Services/Notch/NotchTimerSupport.swift
